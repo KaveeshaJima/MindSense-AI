@@ -32,9 +32,6 @@ const TYPES = {
   GAD7: { label: 'GAD-7', questions: GAD7_QUESTIONS },
 }
 
-// intro -> form -> result, per questionnaire type. Switching type or
-// retaking always goes back through intro, so the "last 2 weeks" /
-// "~2 minutes" / "not a diagnosis" framing is never skipped.
 export default function QuestionnairePage() {
   const [type, setType] = useState('PHQ9')
   const [stage, setStage] = useState('intro')

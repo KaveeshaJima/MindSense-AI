@@ -10,9 +10,7 @@ import {
 
 const WELCOME_MESSAGE = "Hi, I'm here to listen. What's on your mind today?"
 
-// A calm, non-alarming panel shown alongside a bot reply that the backend
-// flagged as HIGH risk. Deliberately avoids red/siren styling — this is
-// meant to feel supportive, not scary.
+
 function CrisisSupportPanel() {
   return (
     <div className="ml-10 max-w-[80%] rounded-2xl border border-brand-200 bg-brand-50 px-4 py-3 text-sm text-brand-800 shadow-[0_4px_20px_-4px_rgba(107,140,174,0.35)] dark:border-night-border dark:bg-night-surface dark:text-night-text dark:shadow-sm sm:max-w-[70%]">
@@ -24,8 +22,7 @@ function CrisisSupportPanel() {
 }
 
 function makeTempId() {
-  // Good enough for a client-only key on an optimistic bubble — replaced by
-  // real ids once we have server data, never persisted or sent anywhere.
+  
   return `temp-${Date.now()}-${Math.random().toString(36).slice(2)}`
 }
 
@@ -46,12 +43,12 @@ export default function ChatbotPage() {
         const { data: conversations } = await axiosClient.get('/chat/conversations')
 
         if (!conversations || conversations.length === 0) {
-          // No history yet — the empty-state welcome message covers this.
+          
           setLoadingInitial(false)
           return
         }
 
-        // Response is most-recent-first per the API contract.
+        
         const mostRecent = conversations[0]
 
         try {
@@ -59,13 +56,10 @@ export default function ChatbotPage() {
           setConversationId(mostRecent.id)
           setMessages(history)
         } catch {
-          // History fetch failed — fail gracefully into a fresh conversation
-          // rather than showing a broken page.
           setConversationId(null)
           setMessages([])
         }
       } catch {
-        // Conversations list failed to load — same graceful fallback.
         setConversationId(null)
         setMessages([])
       } finally {
@@ -112,17 +106,11 @@ export default function ChatbotPage() {
           messageText: data.botReply,
           detectedRiskLevel: data.detectedRiskLevel,
           sentAt: new Date().toISOString(),
-          // Only ever populated by the backend on this live POST response
-          // (opt-in + saved-contact conditions checked server-side) — a
-          // conversation reloaded from GET /chat/:id won't carry these,
-          // since that history endpoint wasn't part of this change.
           emergencyContactName: data.emergencyContactName,
           emergencyContactPhone: data.emergencyContactPhone,
         },
       ])
     } catch (err) {
-      // Don't lose what the user typed — drop the optimistic bubble and put
-      // the text back in the input so they can retry without retyping it.
       setMessages((prev) => prev.filter((m) => m.id !== optimisticMessage.id))
       setInputValue(text)
       setSendError(

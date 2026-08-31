@@ -24,16 +24,10 @@ export default function RegisterPage() {
     setError('')
     setLoading(true)
     try {
-      // agreedToTerms is tracked as its own piece of state (it's a UI gate
-      // on the submit button, not a form field) so it has to be merged
-      // into the payload explicitly here — it was never part of `form`.
       const { data } = await axiosClient.post('/auth/register', {
         ...form,
         acceptedTerms: agreedToTerms,
       })
-      // Registration no longer logs the user in directly — the backend
-      // doesn't return a token here anymore, since the account isn't
-      // usable until the emailed OTP is verified. Hand off to that step.
       navigate('/verify-otp', { state: { email: data.email || form.email } })
     } catch (err) {
       setError(
@@ -157,8 +151,7 @@ export default function RegisterPage() {
               >
                 Terms &amp; Conditions
               </Link>
-              {/* Opens in a new tab so filled-in registration fields above
-                  are never lost by navigating away from this page. */}
+              {}
             </label>
           </div>
 

@@ -1,10 +1,4 @@
-// PHQ-9 / GAD-7 severity interpretation — plain-language copy for the
-// result screen. This is presentation-only: the backend's scoring and
-// severityLevel calculation (QuestionnaireService) is the source of
-// truth for which band a score falls into; this table only supplies the
-// human-readable description shown alongside whatever severityLevel the
-// backend returns. Keys are lowercased to match severityLevel
-// case-insensitively, same pattern RiskBadge.jsx already uses.
+
 
 export const MAX_SCORE = {
   PHQ9: 27,
@@ -59,10 +53,7 @@ export const SEVERITY_INTERPRETATION = {
   },
 }
 
-// Recommendation copy is shared across BOTH questionnaire types, grouped
-// into three tiers rather than five — the tone in the spec only actually
-// changes at these two boundaries (minimal/mild read the same, moderate
-// stands alone, moderately-severe/severe read the same).
+
 const LOW_TIER_RECOMMENDATION =
   'Keep checking in with yourself. Journaling or tracking your mood regularly can help you notice patterns early.'
 

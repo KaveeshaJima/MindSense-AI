@@ -2,9 +2,7 @@ import { NavLink } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { CHATBOT_DISCLAIMER_TEXT, CRISIS_HELPLINE_TEXT } from '../constants/support'
 
-// Sitewide footer, rendered once in App.jsx below <main> so it appears on
-// every route (public and authenticated) without per-page wiring. Kept
-// deliberately short — a calm closing note, not a second navbar.
+
 const CURRENT_YEAR = new Date().getFullYear()
 
 const AUTHENTICATED_QUICK_LINKS = [
@@ -56,10 +54,7 @@ export default function Footer() {
           </nav>
         </div>
 
-        {/* Crisis line — a faint top divider gives it a hair of separation
-            from the rest of the footer (findable, not blended in) without
-            treating it as an alarm; styled with the same calm brand tone
-            as everything else here. */}
+        {}
         <div className="border-t border-brand-100 pt-4 dark:border-night-border">
           <p className="text-xs text-brand-700 dark:text-night-muted">
             If you're in crisis, please reach out — {CRISIS_HELPLINE_TEXT}

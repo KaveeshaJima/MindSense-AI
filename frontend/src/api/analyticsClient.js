@@ -1,9 +1,6 @@
 import axiosClient from './axiosClient'
 
-// Thin service module for the analytics endpoint, following the same
-// "one client per resource" pattern as userClient.js. Reuses the shared
-// axios instance so the JWT interceptor / baseURL / 401 handling defined
-// there apply automatically — no duplicated setup here.
+
 
 const ALLOWED_RANGES = [7, 30, 90]
 

@@ -10,11 +10,7 @@ const axiosClient = axios.create({
   },
 })
 
-// Endpoints that must never carry an Authorization header — they're
-// unauthenticated by design (SecurityConfig permits them via permitAll()).
-// A stale/expired token left in localStorage from a previous session would
-// otherwise get attached here and rejected by JwtAuthFilter with a 401
-// before the request ever reaches permitAll() logic on the backend.
+
 const PUBLIC_AUTH_ENDPOINTS = [
   '/auth/register',
   '/auth/login',
@@ -22,8 +18,7 @@ const PUBLIC_AUTH_ENDPOINTS = [
   '/auth/resend-otp',
 ]
 
-// Attach the JWT (if present) to every outgoing request, except the public
-// auth endpoints above.
+
 axiosClient.interceptors.request.use((config) => {
   const isPublicAuthEndpoint = PUBLIC_AUTH_ENDPOINTS.some((path) => config.url?.startsWith(path))
 
@@ -37,8 +32,7 @@ axiosClient.interceptors.request.use((config) => {
   return config
 })
 
-// If the backend ever responds 401 (expired/invalid token), clear the stored
-// session so ProtectedRoute sends the user back to /login on next render.
+
 axiosClient.interceptors.response.use(
   (response) => response,
   (error) => {

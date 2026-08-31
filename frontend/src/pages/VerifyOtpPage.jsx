@@ -8,10 +8,6 @@ export default function VerifyOtpPage() {
   const { login } = useAuth()
   const navigate = useNavigate()
   const location = useLocation()
-
-  // Passed via route state from RegisterPage's navigate('/verify-otp', {
-  // state: { email } }) — same pattern LoginPage already uses for its
-  // post-login redirect target (location.state?.from).
   const email = location.state?.email
 
   const [otpCode, setOtpCode] = useState('')
@@ -23,9 +19,6 @@ export default function VerifyOtpPage() {
   const [resendMessage, setResendMessage] = useState('')
 
   useEffect(() => {
-    // No email in state — most likely someone landed here directly rather
-    // than via Register, so there's nothing to verify against. Send them
-    // back rather than show a form with nowhere to submit to.
     if (!email) {
       navigate('/register', { replace: true })
     }
@@ -40,8 +33,6 @@ export default function VerifyOtpPage() {
   }, [resendCooldown])
 
   const handleCodeChange = (e) => {
-    // Digits only, capped at 6 — a single input is enough here, no need
-    // for 6 separate boxes for a one-shot code entry.
     setOtpCode(e.target.value.replace(/\D/g, '').slice(0, 6))
   }
 
@@ -51,8 +42,6 @@ export default function VerifyOtpPage() {
     setLoading(true)
     try {
       const { data } = await axiosClient.post('/auth/verify-otp', { email, otpCode })
-      // This response DOES include a real token (unlike register's), so
-      // login() here fetches the profile correctly and logs the user in.
       await login(data, { email })
       navigate('/dashboard', { replace: true })
     } catch (err) {

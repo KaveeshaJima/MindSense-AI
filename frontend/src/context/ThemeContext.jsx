@@ -6,7 +6,6 @@ const THEME_KEY = 'mindsense_theme'
 function getInitialTheme() {
   const stored = localStorage.getItem(THEME_KEY)
   if (stored === 'dark' || stored === 'light') return stored
-  // Fall back to the user's OS preference the first time they visit.
   return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
 }
 

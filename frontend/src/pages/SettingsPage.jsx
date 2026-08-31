@@ -6,22 +6,12 @@ import ToggleSwitch from '../components/ToggleSwitch'
 import { getUserProfile, updateUserProfile } from '../api/userClient'
 
 const EMPTY_PASSWORD_FORM = { currentPassword: '', newPassword: '', confirmPassword: '' }
-
-// Same key GettingStartedChecklist.jsx writes on dismiss — kept as a
-// literal here rather than a shared constant since these are the only two
-// places that touch it and it's a plain client-side preference, not a
-// piece of app state worth its own module.
 const ONBOARDING_DISMISS_KEY = 'mindsense_onboarding_dismissed'
 
 export default function SettingsPage() {
   const navigate = useNavigate()
   const { theme, toggleTheme } = useTheme()
   const isDark = theme === 'dark'
-
-  // Read once at mount, same pattern the checklist itself uses for its own
-  // dismissed flag — this link only needs to exist at all when there's
-  // something to bring back; it's not meant to react live to changes made
-  // in another tab.
   const [onboardingDismissed] = useState(
     () => localStorage.getItem(ONBOARDING_DISMISS_KEY) === 'true'
   )
@@ -45,8 +35,6 @@ export default function SettingsPage() {
         const data = await getUserProfile()
         if (!cancelled) setProfile(data)
       } catch {
-        // Same graceful fallback ProfilePage uses — the toggle just stays
-        // disabled (no contact info to check) rather than breaking the page.
         if (!cancelled) setProfile(null)
       } finally {
         if (!cancelled) setLoadingProfile(false)
@@ -68,14 +56,6 @@ export default function SettingsPage() {
 
     setError('')
     const previous = profile
-
-    // Send the FULL previously-loaded profile back, not just this one
-    // field. ProfileService.updateProfile() overwrites gender/
-    // emergencyContact*/bio unconditionally from whatever's in the request
-    // body — only firstName/lastName and this new flag are null-guarded.
-    // A partial { emergencyContactAlertEnabled } payload would silently
-    // wipe the user's saved emergency contact and other profile fields
-    // the moment they touch this toggle.
     setProfile((prev) => ({ ...prev, emergencyContactAlertEnabled: nextValue }))
     setSaving(true)
     try {
@@ -93,11 +73,6 @@ export default function SettingsPage() {
 
     setError('')
     const previous = profile
-
-    // Same full-payload guard as the emergency-contact toggle above —
-    // ProfileService overwrites profile fields unconditionally from
-    // whatever's in the request body, so a partial payload here would
-    // wipe other saved profile fields.
     setProfile((prev) => ({ ...prev, emailNotificationsEnabled: nextValue }))
     setSaving(true)
     try {
@@ -117,11 +92,6 @@ export default function SettingsPage() {
   }
 
   const handleShowChecklist = () => {
-    // Clear rather than set-to-false, so GettingStartedChecklist's own
-    // dismissed check (localStorage.getItem(...) === 'true') reads it as
-    // never-dismissed. Navigating to /dashboard fully remounts the
-    // checklist, so it re-fetches completion state fresh rather than
-    // showing anything cached from before.
     localStorage.removeItem(ONBOARDING_DISMISS_KEY)
     navigate('/dashboard')
   }
@@ -333,9 +303,7 @@ export default function SettingsPage() {
         </form>
       </div>
 
-      {/* Only rendered when there's actually something to bring back —
-          hidden entirely for a user who never dismissed the checklist, so
-          this doesn't clutter Settings with a dead control. */}
+      {}
       {onboardingDismissed && (
         <p className="text-center text-sm text-slate-500 dark:text-night-muted">
           <button

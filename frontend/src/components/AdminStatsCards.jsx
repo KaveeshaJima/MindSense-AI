@@ -1,8 +1,4 @@
-// Same visual pattern as SummaryStatsCards.jsx, adapted to
-// AdminStatsResponse's field names — the two don't share a prop shape
-// (admin has totalUsers/totalQuestionnaireSubmissions/etc., user Analytics
-// has highRiskCount instead of the all-time/30-day split), so this is a
-// small sibling component rather than a reused one.
+
 const CARD_DEFS = [
   { key: 'totalUsers', label: 'Total users', icon: '👥' },
   { key: 'totalMoodLogs', label: 'Mood check-ins', icon: '🙂' },

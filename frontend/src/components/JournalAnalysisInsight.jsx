@@ -2,13 +2,7 @@ import RiskBadge from './RiskBadge'
 import { DISTRESS_LEVEL_CONTENT, EMOTION_INSIGHTS, EXTRA_SUPPORT_TEXT } from '../constants/journalInsights'
 import { QUESTIONNAIRE_DISCLAIMER_TEXT } from '../constants/support'
 
-// Renders the richer AI-analysis breakdown for one journal entry, purely
-// from predictedLabel/riskLevel already returned by the backend — no new
-// data, no new calls. Each of the 5 cards degrades independently if its
-// underlying value is missing or unrecognized, rather than the whole
-// component refusing to render (same defensive spirit as RiskBadge
-// falling back to a neutral style for an unrecognized level instead of
-// crashing).
+
 export default function JournalAnalysisInsight({ predictedLabel, riskLevel }) {
   const insight = EMOTION_INSIGHTS[predictedLabel]
   const distressText = DISTRESS_LEVEL_CONTENT[riskLevel]
@@ -62,10 +56,7 @@ export default function JournalAnalysisInsight({ predictedLabel, riskLevel }) {
       )}
 
       {insight && (
-        // Visually more prominent (tinted background, same brand tone
-        // EmergencyContactCard uses for its own suggestion card) — this is
-        // meant to read as the one actionable takeaway, not just another
-        // list item.
+        
         <div className="rounded-2xl border border-brand-200 bg-brand-50 p-4 shadow-[0_4px_20px_-4px_rgba(107,140,174,0.35)] dark:border-night-border dark:bg-night-surface dark:shadow-sm">
           <h4 className="text-sm font-semibold text-brand-800 dark:text-brand-300">
             🎯 Your Small Step

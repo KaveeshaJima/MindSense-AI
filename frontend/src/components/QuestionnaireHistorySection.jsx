@@ -6,13 +6,7 @@ function formatDateTime(value) {
   return new Date(value).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })
 }
 
-// Chart vs. list is decided here rather than left to the caller: a
-// questionnaire is answered far less often than mood/journal entries, so
-// with only 1-2 points a line chart is mostly empty space and a plain
-// list reads more clearly. Once there's an actual trend to show (3+
-// points), the chart earns its place — and the list stays underneath
-// either way, since exact dates/scores are still useful detail a chart
-// alone doesn't give you.
+
 export default function QuestionnaireHistorySection({ history, questionnaireType, label }) {
   if (history.length === 0) {
     return (

@@ -1,14 +1,7 @@
 import { Cell, Legend, Pie, PieChart, ResponsiveContainer, Tooltip } from 'recharts'
 import { useTheme } from '../context/ThemeContext'
 
-// Calm, non-alarming colors per emotion — deliberately not a red/amber/
-// green "warning" gradient, since this is a wellness dashboard, not an
-// incident monitor. Kept as its own palette rather than reusing
-// RiskBadge's colors, because this chart encodes *emotion label*
-// (neutral/stress/anxiety/depression), a different axis of meaning from
-// RiskTrendChart's *risk level* (low/moderate/high) — reusing the same
-// colors for both would visually imply a 1:1 mapping that doesn't exist
-// (e.g. "anxiety" isn't always MODERATE risk).
+
 const EMOTION_COLORS = {
   light: {
     neutral: '#8aa4c2',

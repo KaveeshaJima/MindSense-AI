@@ -1,13 +1,4 @@
-// Calm, non-urgent suggestion card — NOT an automated action. The system
-// never dials or messages anyone itself; this is a plain tel: link the
-// user taps themselves, styled the same gentle blue/brand tone as the
-// crisis helpline blocks elsewhere (ChatbotPage's CrisisSupportPanel,
-// QuestionnaireResult's high-tier block) rather than anything red/urgent.
-//
-// Renders null when either prop is missing so call sites can render it
-// unconditionally — the opt-in + has-contact-saved logic is already fully
-// resolved server-side (these props are only ever populated by the
-// backend when both conditions are true).
+
 export default function EmergencyContactCard({ contactName, contactPhone }) {
   if (!contactName || !contactPhone) return null
 

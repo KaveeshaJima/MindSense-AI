@@ -1,6 +1,4 @@
-// Reusable accessible toggle switch, styled to match the app's form controls.
-// `disabled` is additive — existing callers that don't pass it (e.g. the
-// dark-mode toggle) keep their exact current behavior.
+
 export default function ToggleSwitch({ checked, onChange, label, id, disabled = false }) {
   return (
     <button

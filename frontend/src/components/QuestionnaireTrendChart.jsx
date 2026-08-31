@@ -10,8 +10,7 @@ import {
 import { useTheme } from '../context/ThemeContext'
 import { MAX_SCORE } from '../constants/severityInterpretation'
 
-// Mirrors MoodTrendChart.jsx's styling conventions so the two "trend over
-// time" charts in the app read as the same visual language.
+
 
 function formatAxisLabel(value) {
   if (!value) return ''
@@ -47,8 +46,7 @@ export default function QuestionnaireTrendChart({ history, questionnaireType }) 
   const colors = PALETTE[theme] ?? PALETTE.light
   const maxScore = MAX_SCORE[questionnaireType]
 
-  // Backend/history array is newest-first (same convention as mood/journal
-  // history elsewhere) — chart reads left-to-right chronologically.
+  
   const chronological = [...history].reverse()
   const data = chronological.map((item) => ({
     ...item,

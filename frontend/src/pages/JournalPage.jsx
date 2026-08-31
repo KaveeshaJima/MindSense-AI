@@ -19,13 +19,6 @@ export default function JournalPage() {
   const [submitting, setSubmitting] = useState(false)
   const [listError, setListError] = useState('')
   const [formError, setFormError] = useState('')
-
-  // Entries whose full insight breakdown is currently shown. The
-  // just-submitted entry's id is added here right after a successful
-  // save (see handleSubmit) so it starts expanded — every other entry
-  // starts collapsed and is toggled individually via the "View insight"
-  // button, same click-to-reveal spirit as MoodHistoryList's inline
-  // edit/delete rows.
   const [expandedIds, setExpandedIds] = useState(new Set())
 
   const toggleExpanded = (id) => {
@@ -68,17 +61,9 @@ export default function JournalPage() {
 
     setSubmitting(true)
     try {
-      // The backend response today is { id, content, createdAt }. It will
-      // soon also include AI analysis fields (e.g. label, riskLevel) — since
-      // we spread the whole response object into state, those extra fields
-      // will show up automatically once the backend adds them, no changes
-      // needed here.
       const { data } = await axiosClient.post('/journal', { content: content.trim() })
       setEntries((prev) => [data, ...prev])
       setContent('')
-      // Full insight breakdown is most useful right at submission — start
-      // this entry expanded rather than making the user immediately hunt
-      // for a "View insight" toggle on the thing they just wrote.
       setExpandedIds((prev) => new Set(prev).add(data.id))
     } catch (err) {
       setFormError(
@@ -177,10 +162,7 @@ export default function JournalPage() {
                     {entry.content}
                   </p>
 
-                  {/* Always shown for an opted-in HIGH-risk entry,
-                      independent of the insight toggle below — this is
-                      urgent, specific-contact information and shouldn't
-                      be hidden behind an extra click. */}
+                  {}
                   {entry.riskLevel === 'HIGH' && (
                     <div className="mt-3">
                       <EmergencyContactCard

@@ -1,8 +1,4 @@
-// Color-coded pill for questionnaire severity levels and (future) AI risk
-// levels. Covers both the PHQ-9/GAD-7 severityLevel strings and the
-// riskLevel values the AI service will eventually return (LOW/MEDIUM/HIGH).
-// These stay semantically bright/clear in both themes for safety reasons —
-// they are intentionally NOT muted like the rest of the palette.
+
 const STYLES = {
   minimal:
     'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800',

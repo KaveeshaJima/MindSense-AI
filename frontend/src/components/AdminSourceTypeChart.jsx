@@ -1,11 +1,7 @@
 import { Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { useTheme } from '../context/ThemeContext'
 
-// Categorical colors per source type — deliberately its own palette,
-// distinct from RiskTrendChart's low/moderate/high severity colors, since
-// this chart encodes *where* an alert came from, not *how severe* it was
-// (same reasoning EmotionBreakdownChart uses for not reusing RiskBadge's
-// colors).
+
 const SOURCE_COLORS = {
   light: { JOURNAL: '#8aa4c2', CHAT: '#e2935f', QUESTIONNAIRE: '#b06b78' },
   dark: { JOURNAL: '#6f8bab', CHAT: '#cf8354', QUESTIONNAIRE: '#a05c6b' },

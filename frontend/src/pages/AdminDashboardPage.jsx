@@ -36,11 +36,6 @@ export default function AdminDashboardPage() {
   const [alerts, setAlerts] = useState([])
   const [alertsLoading, setAlertsLoading] = useState(true)
   const [alertsError, setAlertsError] = useState('')
-
-  // Permanent-delete flow for the Users table. The stored auth user has no
-  // `id` (see AuthContext.jsx), so the "is this my own account" check below
-  // compares by email instead — same value the backend token was decoded
-  // from at login.
   const [deletingUserId, setDeletingUserId] = useState(null)
   const [confirmEmailInput, setConfirmEmailInput] = useState('')
   const [deleteError, setDeleteError] = useState('')
@@ -290,10 +285,6 @@ export default function AdminDashboardPage() {
                 </thead>
                 <tbody>
                   {users.map((u) => {
-                    // Defense in depth: the backend rejects self-delete and
-                    // admin-delete regardless, but we hide the control from
-                    // view too rather than relying on that guard alone.
-                    // Stored auth user has no id, so we compare by email.
                     const canDelete = u.role !== 'ADMIN' && u.email !== currentAdmin?.email
                     const isConfirming = deletingUserId === u.id
 

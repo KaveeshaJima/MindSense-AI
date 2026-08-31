@@ -1,25 +1,9 @@
-// Content templates for the richer journal-analysis display
-// (JournalAnalysisInsight.jsx). Purely presentation content over fields
-// the backend already returns (predictedLabel, riskLevel) — no new AI
-// calls, no new data.
-//
-// Framing rule that applies to every string in this file: never
-// diagnostic. "Your journal suggests..." / "you may be experiencing...",
-// never "you have X." Matches the same non-diagnostic tone already used
-// in the chatbot's safety prompt, QuestionnaireResult's severity
-// interpretation, and the crisis panels.
-//
-// The model only ever produces these 4 labels (confirmed repeatedly this
-// session, incl. the Week 5 fine-tuning / GoEmotions label mapping) — do
-// not add entries for categories it doesn't actually output.
+
 
 export const EMOTION_INSIGHTS = {
   neutral: {
     title: 'Steady Today',
     description: "Your entry doesn't show strong signs of emotional distress today.",
-    // Deliberately affirming rather than a "try this" fix — a neutral
-    // entry isn't a problem to solve, so this stays to one light item
-    // instead of the 2-3 suggestions the other labels get.
     tryToday: [
       'Keep noticing how you’re feeling — regular check-ins like this one help you spot patterns early.',
     ],
@@ -60,8 +44,7 @@ export const EMOTION_INSIGHTS = {
   },
 }
 
-// Independent of the emotion label — keyed by riskLevel exactly as the
-// backend sends it (LOW / MODERATE / HIGH).
+
 export const DISTRESS_LEVEL_CONTENT = {
   LOW: 'Your entry shows some normal daily stress, but there are no strong indicators of significant emotional distress.',
   MODERATE:
@@ -69,10 +52,6 @@ export const DISTRESS_LEVEL_CONTENT = {
   HIGH: 'Your entry contains several indicators of significant emotional distress. Consider reaching out to someone you trust or a qualified mental-health professional.',
 }
 
-// Shown only for MODERATE/HIGH — a separate, softer nudge toward
-// professional support in general, distinct from EmergencyContactCard
-// (which is this specific user's saved contact, HIGH-only, opt-in only).
-// Both can appear together for a HIGH-risk opted-in user; they serve
-// different purposes and aren't meant to be merged.
+
 export const EXTRA_SUPPORT_TEXT =
   'If these feelings continue, become stronger, or start affecting your sleep, work, relationships, or daily activities, consider speaking with a qualified mental-health professional or another trusted person.'

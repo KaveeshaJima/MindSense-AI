@@ -10,8 +10,6 @@ const GENDER_OPTIONS = [
   { value: 'OTHER', label: 'Other' },
 ]
 
-// Loose phone check — digits, spaces, +, -, () — just enough to catch
-// obvious typos without being overly strict about international formats.
 const PHONE_PATTERN = /^[+\d][\d\s\-()]{6,19}$/
 
 const EMPTY_FORM = {
@@ -52,8 +50,6 @@ export default function ProfilePage() {
         }
       } catch {
         if (!cancelled) {
-          // Expected until the backend adds GET /api/user/profile — the form
-          // stays usable with whatever we already know from the auth token.
           setLoadError(
             "We couldn't load your saved profile details yet — this feature is still being connected on the backend. You can still fill this in below."
           )
@@ -92,7 +88,6 @@ export default function ProfilePage() {
       setSaveSuccess(true)
       setTimeout(() => setSaveSuccess(false), 3000)
     } catch {
-      // Expected until the backend adds PUT /api/user/profile.
       setSaveError(
         "We couldn't save your changes yet — the profile-saving feature is still being connected on the backend. Your form entries are safe here for now."
       )

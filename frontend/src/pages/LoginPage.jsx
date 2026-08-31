@@ -29,11 +29,6 @@ export default function LoginPage() {
       navigate(redirectTo, { replace: true })
     } catch (err) {
       const message = err.response?.data?.message
-
-      // Matched by exact message text from AuthService.login() — there's
-      // no separate status code or error type distinguishing "not
-      // verified yet" from a generic wrong-password failure, so this
-      // string has to stay in sync with the backend's wording.
       if (message === 'Please verify your email before logging in') {
         setUnverifiedEmail(true)
       } else {

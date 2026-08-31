@@ -1,9 +1,7 @@
 import { useEffect, useState } from 'react'
 import { axiosClient } from '../context/AuthContext'
 
-// Duplicated from MoodCheckIn.jsx rather than extracted into a shared
-// constant — a 10-item cosmetic emoji array used in exactly two places
-// isn't worth a shared module.
+
 const FACES = ['😞', '😔', '😕', '😐', '🙂', '🙂', '😊', '😄', '😁', '🤩']
 
 function formatDateTime(value) {
@@ -41,7 +39,6 @@ export default function MoodHistoryList({ onChanged, refreshKey, onCountChange }
 
   useEffect(() => {
     fetchEntries()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [refreshKey])
 
   const startEdit = (entry) => {

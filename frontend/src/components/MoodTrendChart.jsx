@@ -9,16 +9,11 @@ import {
 } from 'recharts'
 import { useTheme } from '../context/ThemeContext'
 
-// Consumes the backend-aggregated analytics.moodTrend array
-// ({ date, averageMoodScore }, one point per day that has a log) rather
-// than the raw per-check-in points MoodChart.jsx renders. Kept as a
-// separate component (MoodChart.jsx is untouched and still works, just no
-// longer wired into DashboardPage) since the data shape and the "one
-// point per day" semantics are genuinely different from a raw log list.
+
 
 function formatAxisLabel(value) {
   if (!value) return ''
-  // date arrives as "YYYY-MM-DD" (LocalDate, no time component)
+  
   return new Date(`${value}T00:00:00`).toLocaleDateString(undefined, {
     month: 'short',
     day: 'numeric',

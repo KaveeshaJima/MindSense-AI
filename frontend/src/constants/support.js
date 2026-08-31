@@ -1,7 +1,4 @@
-// Shared crisis-support and disclaimer copy — kept in one place so every
-// screen that shows it (chatbot, questionnaire results, ...) stays in
-// sync and can be updated from a single spot rather than several
-// copy-pasted string literals drifting apart over time.
+
 
 export const CRISIS_HELPLINE_TEXT = 'National Mental Health Helpline: 1926'
 

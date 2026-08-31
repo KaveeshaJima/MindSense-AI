@@ -10,8 +10,7 @@ import {
 } from 'recharts'
 import { useTheme } from '../context/ThemeContext'
 
-// Same emerald/orange/red families RiskBadge.jsx uses for low/medium/high,
-// so a risk level means the same color everywhere in the app.
+
 const RISK_COLORS = {
   light: {
     low: '#10b981',

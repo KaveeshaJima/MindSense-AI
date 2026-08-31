@@ -37,11 +37,7 @@ const RANGE_OPTIONS = [
   { value: 90, label: '90 days' },
 ]
 
-// Same key GettingStartedChecklist.jsx writes on dismiss and SettingsPage.jsx
-// already reads/clears for its own re-show link — duplicated as a literal
-// here rather than a shared constant, matching the reasoning already noted
-// in SettingsPage.jsx (a plain client-side preference, not worth a shared
-// module for two call sites, now three).
+
 const ONBOARDING_DISMISS_KEY = 'mindsense_onboarding_dismissed'
 
 export default function DashboardPage() {
@@ -55,11 +51,6 @@ export default function DashboardPage() {
   const [moodHistoryExpanded, setMoodHistoryExpanded] = useState(false)
   const [moodHistoryCount, setMoodHistoryCount] = useState(null)
   const [onboardingDismissed, setOnboardingDismissed] = useState(false)
-  // Bumped to force-remount GettingStartedChecklist when the user brings it
-  // back from here (see handleShowChecklist) — a fresh mount re-reads the
-  // (now-cleared) localStorage flag and re-fetches completion state, the
-  // same effective reset SettingsPage's own re-show link gets for free by
-  // fully navigating to /dashboard.
   const [checklistResetKey, setChecklistResetKey] = useState(0)
 
   const fetchAnalytics = async (days) => {
@@ -79,29 +70,18 @@ export default function DashboardPage() {
     fetchAnalytics(range)
   }, [range])
 
-  // The mood check-in widget itself is untouched (still POSTs /mood
-  // directly and manages its own loading/success/error state) — this
-  // re-pulls analytics (so a fresh check-in shows up in the Mood trend
-  // chart) and nudges MoodHistoryList to refetch (so it shows up in the
-  // history list too) without needing a page reload.
+  
   const handleMoodLogged = () => {
     fetchAnalytics(range)
     setMoodHistoryRefreshKey((prev) => prev + 1)
   }
 
-  // Editing/deleting a mood log doesn't change analytics enough to be
-  // worth a full re-fetch on its own for THIS component (MoodHistoryList
-  // already updates its own list locally) — but analytics IS stale now,
-  // so refresh it too.
+  
   const handleMoodHistoryChanged = () => {
     fetchAnalytics(range)
   }
 
-  // Same action Settings' own "Show getting started checklist" link
-  // performs — clearing the flag here just avoids the extra trip through
-  // Settings. Bumping checklistResetKey force-remounts the checklist so it
-  // re-reads the cleared flag and re-fetches completion state fresh, same
-  // as if the user had navigated to /dashboard from Settings.
+  
   const handleShowChecklist = () => {
     try {
       localStorage.removeItem(ONBOARDING_DISMISS_KEY)
@@ -122,24 +102,7 @@ export default function DashboardPage() {
         </p>
       </div>
 
-      {/* Mood check-in + Getting Started sit side by side on large screens
-          (grid-cols reserves space for the checklist only while it's
-          actually showing — see onDismissedChange below) and stack on
-          mobile, checklist second. Mood check-in keeps a capped width via
-          lg:max-w-2xl on its own column whether or not the checklist is
-          present, so dismissing it doesn't leave a lopsided-looking gap
-          — it reflows to a clean single column instead.
-
-          Neither column has an outer section heading here anymore — both
-          MoodCheckIn and GettingStartedChecklist already render their own
-          heading inside their own card ("How are you feeling?" /
-          "Getting Started"), so an outer "Mood check-in" label above just
-          the left card used to push its box down without anything
-          matching on the right, which is what actually made the row read
-          as misaligned. Self-labeled card + self-labeled card keeps both
-          boxes starting at the same y position, the same relationship
-          the Analytics/Quick-links sections below already use with their
-          own single heading per section. */}
+      {}
       <div
         className={`grid grid-cols-1 gap-6 lg:items-start ${
           onboardingDismissed ? '' : 'lg:grid-cols-[minmax(0,42rem)_1fr]'
@@ -150,11 +113,7 @@ export default function DashboardPage() {
             <MoodCheckIn onLogged={handleMoodLogged} />
           </div>
 
-          {/* Trigger only appears once we know there's something to show —
-              no dead-end "(0)" click, no flash of an uncounted label. The
-              panel below is always mounted regardless (so MoodHistoryList's
-              own fetch/edit/delete state is never lost or reset by
-              expanding/collapsing) — only its visibility is toggled by CSS. */}
+          {}
           {moodHistoryCount > 0 && (
             <button
               type="button"
@@ -197,12 +156,7 @@ export default function DashboardPage() {
             onDismissedChange={setOnboardingDismissed}
           />
 
-          {/* Only shown once the checklist itself has actually gone away —
-              a small, quiet affordance in the same spot it used to occupy,
-              rather than a full card competing with Mood Check-in.
-              Same underlying action as Settings' own re-show link, just a
-              more convenient second entry point — that link stays in place
-              too. */}
+          {}
           {onboardingDismissed && (
             <button
               type="button"
@@ -215,7 +169,7 @@ export default function DashboardPage() {
         </div>
       </div>
 
-      {/* Analytics section — mood + AI-derived emotional analysis, combined */}
+      {}
       <div className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-lg font-semibold text-slate-800 dark:text-night-text">Analytics</h2>

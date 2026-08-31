@@ -36,9 +36,7 @@ export default function Navbar() {
     navigate('/login', { replace: true })
   }
 
-  // Admin link is entirely conditional on role, so a non-admin user never
-  // sees it at all — not just blocked-on-click. Regular users must never
-  // even receive this link in the rendered DOM.
+  
   const links = user?.role === 'ADMIN' ? [...LINKS, { to: '/admin', label: 'Admin' }] : LINKS
 
   return (

@@ -1,4 +1,4 @@
-// Colored circle avatar showing initials — no image upload in this phase.
+
 const COLORS = [
   'bg-brand-500 dark:bg-brand-400',
   'bg-emerald-500 dark:bg-emerald-500',

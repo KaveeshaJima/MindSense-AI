@@ -8,17 +8,6 @@ function formatTime(value) {
   })
 }
 
-/**
- * A single chat message bubble.
- *
- * sender: "USER" | "BOT"
- * messageText: the message content
- * detectedRiskLevel: optional — "LOW" | "MODERATE" | "HIGH" (rendered as a
- *   small badge next to bot messages only; the dedicated HIGH-risk crisis
- *   panel lives in ChatbotPage, not here, since that needs to interrupt the
- *   flow of the conversation rather than sit inside one bubble)
- * sentAt: optional timestamp
- */
 export default function ChatBubble({ sender, messageText, detectedRiskLevel, sentAt }) {
   const isUser = sender === 'USER'
 

@@ -1,0 +1,21 @@
+venv/
+__pycache__/
+*.pyc
+.env
+saved_model/
+
+# Training checkpoints (each contains optimizer.pt ~511MB + model.safetensors
+# ~256MB per checkpoint) — never committed, GitHub hard-rejects any single
+# file over 100MB. The final fine-tuned model that actually ships lives in
+# saved_model/ (also gitignored, loaded by model/classifier.py); these
+# checkpoints are only mid-training resume points, not needed to run or
+# evaluate the shipped model.
+training/checkpoints/
+
+.idea/
+
+# Large raw/processed dataset files — not committed. class_weights.csv is
+# small and kept for reproducibility; the rest will be shared via Google
+# Drive (see ai-service/README.md Dataset section for the link).
+datasets/*.csv
+!datasets/class_weights.csv

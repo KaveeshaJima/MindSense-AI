@@ -1,0 +1,29 @@
+# Root-level ignores that apply across frontend/, ai-service/, and backend/.
+# Each subfolder also keeps its own .gitignore for stack-specific entries.
+
+# Dependencies / build output
+node_modules/
+dist/
+build/
+
+# Environment files (never commit real secrets — see .env.example in each folder)
+.env
+.env.local
+*.local
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# IDE metadata
+.idea/
+.vscode/
+
+# OS cruft
+.DS_Store
+Thumbs.db
+
+# Scratch/delivery leftovers — never meant to be committed
+_to_delete/

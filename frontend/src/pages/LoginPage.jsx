@@ -1,0 +1,134 @@
+import { useState } from 'react'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { axiosClient, useAuth } from '../context/AuthContext'
+
+export default function LoginPage() {
+  const { login } = useAuth()
+  const navigate = useNavigate()
+  const location = useLocation()
+
+  const [form, setForm] = useState({ email: '', password: '' })
+  const [error, setError] = useState('')
+  const [unverifiedEmail, setUnverifiedEmail] = useState(false)
+  const [loading, setLoading] = useState(false)
+
+  const redirectTo = location.state?.from ?? '/dashboard'
+
+  const handleChange = (e) => {
+    setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }))
+  }
+
+  const handleSubmit = async (e) => {
+    e.preventDefault()
+    setError('')
+    setUnverifiedEmail(false)
+    setLoading(true)
+    try {
+      const { data } = await axiosClient.post('/auth/login', form)
+      await login(data, { email: form.email })
+      navigate(redirectTo, { replace: true })
+    } catch (err) {
+      const message = err.response?.data?.message
+
+      // Matched by exact message text from AuthService.login() — there's
+      // no separate status code or error type distinguishing "not
+      // verified yet" from a generic wrong-password failure, so this
+      // string has to stay in sync with the backend's wording.
+      if (message === 'Please verify your email before logging in') {
+        setUnverifiedEmail(true)
+      } else {
+        setError(
+          message || 'Could not sign in. Please check your email and password and try again.'
+        )
+      }
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  return (
+    <div className="flex min-h-[calc(100svh-64px)] items-center justify-center px-4 py-8">
+      <div className="w-full max-w-md rounded-2xl border border-brand-100 bg-white p-6 shadow-[0_4px_20px_-4px_rgba(107,140,174,0.35)] dark:border-night-border dark:bg-night-surface dark:shadow-[0_4px_20px_-4px_rgba(15,27,46,0.6)] sm:p-8">
+        <h1 className="text-2xl font-semibold text-slate-800 dark:text-night-text">
+          Welcome back
+        </h1>
+        <p className="mt-1 text-sm text-slate-500 dark:text-night-muted">
+          Sign in to continue to MindSense AI.
+        </p>
+
+        {unverifiedEmail && (
+          <div className="mt-4 rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-800 dark:bg-amber-950/40 dark:text-amber-300">
+            Please verify your email before logging in.{' '}
+            <Link
+              to="/verify-otp"
+              state={{ email: form.email }}
+              className="font-medium underline underline-offset-2"
+            >
+              Verify now
+            </Link>
+          </div>
+        )}
+        {error && (
+          <div className="mt-4 rounded-lg bg-rose-50 px-4 py-3 text-sm text-rose-600 dark:bg-rose-950/40 dark:text-rose-400">
+            {error}
+          </div>
+        )}
+
+        <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+          <div>
+            <label
+              htmlFor="email"
+              className="block text-sm font-medium text-slate-600 dark:text-night-muted"
+            >
+              Email
+            </label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              required
+              value={form.email}
+              onChange={handleChange}
+              className="mt-1 w-full rounded-xl border border-slate-200 px-4 py-3 text-base text-slate-800 outline-none transition focus:border-brand-400 focus:ring-2 focus:ring-brand-100 dark:border-night-border dark:bg-night-bg dark:text-night-text dark:focus:border-brand-400 dark:focus:ring-brand-700 sm:py-2.5 sm:text-sm"
+              placeholder="you@example.com"
+            />
+          </div>
+
+          <div>
+            <label
+              htmlFor="password"
+              className="block text-sm font-medium text-slate-600 dark:text-night-muted"
+            >
+              Password
+            </label>
+            <input
+              id="password"
+              name="password"
+              type="password"
+              required
+              value={form.password}
+              onChange={handleChange}
+              className="mt-1 w-full rounded-xl border border-slate-200 px-4 py-3 text-base text-slate-800 outline-none transition focus:border-brand-400 focus:ring-2 focus:ring-brand-100 dark:border-night-border dark:bg-night-bg dark:text-night-text dark:focus:border-brand-400 dark:focus:ring-brand-700 sm:py-2.5 sm:text-sm"
+              placeholder="••••••••"
+            />
+          </div>
+
+          <button
+            type="submit"
+            disabled={loading}
+            className="w-full rounded-xl bg-brand-500 py-3 font-medium text-white transition hover:bg-brand-600 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-brand-400 dark:hover:bg-brand-500 sm:py-2.5"
+          >
+            {loading ? 'Signing in…' : 'Sign in'}
+          </button>
+        </form>
+
+        <p className="mt-6 text-center text-sm text-slate-500 dark:text-night-muted">
+          Don&apos;t have an account?{' '}
+          <Link to="/register" className="font-medium text-brand-600 hover:underline dark:text-brand-300">
+            Create one
+          </Link>
+        </p>
+      </div>
+    </div>
+  )
+}
